@@ -1,0 +1,34 @@
+<!-- Segunda pantalla del recorrido: el nombre llega desde la ruta y se muestra con interpolación. -->
+<main class="greeting-page">
+  <a class="brand" routerLink="/">
+    <span class="brand-mark" aria-hidden="true">✦</span>
+    <span>Angular <span class="brand-light">desde cero</span></span>
+  </a>
+
+  <section class="greeting-card" aria-labelledby="greeting-title">
+    <div class="confetti confetti-one" aria-hidden="true">✦</div>
+    <div class="confetti confetti-two" aria-hidden="true">✧</div>
+    <div class="confetti confetti-three" aria-hidden="true">✦</div>
+
+    <div class="avatar" aria-hidden="true">{{ name.slice(0, 1).toUpperCase() }}</div>
+    <p class="eyebrow">¡NUEVO HÉROE DETECTADO!</p>
+    <!-- {{ name }} inserta el parámetro recibido en esta otra pantalla. -->
+    <h1 id="greeting-title">¡Hola, <span>{{ name }}</span>!</h1>
+    <p class="message">
+      Tu aventura con Angular acaba de empezar.<br />
+      Ya has conectado una pantalla con otra. ✨
+    </p>
+
+    <div class="lesson-chip">
+      <span class="chip-check" aria-hidden="true">✓</span>
+      MISIÓN 01 COMPLETADA
+    </div>
+
+    <a class="challenge-link" routerLink="/reto">
+      Descubrir el reto <span aria-hidden="true">→</span>
+    </a>
+    <a class="back-link" routerLink="/">← Volver al inicio</a>
+  </section>
+
+  <p class="greeting-footnote">Una ruta nueva. Un componente nuevo. ¡Tú lo has hecho!</p>
+</main>

@@ -1,0 +1,5 @@
+/* El componente raíz ocupa toda la ventana; cada ruta dibuja su propia pantalla dentro. */
+:host {
+  display: block;
+  min-height: 100vh;
+}

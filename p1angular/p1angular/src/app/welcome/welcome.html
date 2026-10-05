@@ -1,0 +1,68 @@
+<!-- Pantalla de bienvenida: el marcado describe el contenido y Angular conecta los datos. -->
+<main class="welcome-page">
+  <section class="welcome-card" aria-labelledby="welcome-title">
+    <div class="topline">
+      <a class="brand" routerLink="/" aria-label="Angular: primera misión, ir al inicio">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>Angular <span class="brand-light">desde cero</span></span>
+      </a>
+      <span class="lesson-tag"><span class="status-dot"></span> MISIÓN 01</span>
+    </div>
+
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">TU AVENTURA EMPIEZA AQUÍ</p>
+        <h1 id="welcome-title">Todo gran héroe tiene <span>un nombre.</span></h1>
+        <p class="intro">
+          Preséntate y descubre tu primera pantalla hecha con Angular.
+          Sin hechizos complicados. Solo tú y un poquito de código.
+        </p>
+
+        <!-- ngSubmit llama al método TypeScript; required evita enviar el formulario vacío. -->
+        <form class="name-form" (ngSubmit)="startAdventure()">
+          <label for="hero-name">¿Cómo te llamas?</label>
+          <div class="input-row">
+            <!-- [(ngModel)] mantiene sincronizados el input y la propiedad name. -->
+            <input
+              id="hero-name"
+              name="heroName"
+              type="text"
+              [(ngModel)]="name"
+              placeholder="Escribe tu nombre"
+              autocomplete="given-name"
+              maxlength="40"
+              required
+            />
+            <!-- Este botón envía el formulario y activa startAdventure(). -->
+            <button type="submit" [disabled]="!name.trim()">
+              ¡Vamos! <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <p class="form-hint">Tu primera línea de Angular empieza con tu nombre.</p>
+        </form>
+      </div>
+
+      <!-- Decoración visual: estática a propósito, para centrarnos en Angular. -->
+      <div class="mascot" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="spark spark-one">✦</div>
+        <div class="spark spark-two">✧</div>
+        <div class="planet">
+          <span class="planet-eye eye-left"></span>
+          <span class="planet-eye eye-right"></span>
+          <span class="planet-smile"></span>
+        </div>
+        <div class="planet-ring"></div>
+        <span class="planet-label">¡HOLA, FUTURO DEV!</span>
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <span><span class="footer-icon">⌘</span> Aprender haciendo</span>
+      <span>PRIMER DÍA <span aria-hidden="true">·</span> PRIMER COMPONENTE</span>
+    </div>
+  </section>
+
+  <p class="page-note">Una pequeña misión para dar un gran primer paso.</p>
+</main>
