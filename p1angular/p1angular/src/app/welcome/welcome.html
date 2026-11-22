@@ -6,7 +6,15 @@
         <span class="brand-mark" aria-hidden="true">✦</span>
         <span>Angular <span class="brand-light">desde cero</span></span>
       </a>
-      <span class="lesson-tag"><span class="status-dot"></span> MISIÓN 01</span>
+
+      <div class="topline-actions">
+        <!-- BOTÓN VER CÓDIGO -->
+        <button type="button" class="btn-code" (click)="showCodeModal.set(true)" title="Ver código fuente de este componente">
+          <span class="code-icon">‹/›</span> Ver código
+        </button>
+
+        <span class="lesson-tag"><span class="status-dot"></span> MISIÓN 01</span>
+      </div>
     </div>
 
     <div class="hero">
@@ -60,9 +68,18 @@
 
     <div class="card-footer">
       <span><span class="footer-icon">⌘</span> Aprender haciendo</span>
-      <span>PRIMER DÍA <span aria-hidden="true">·</span> PRIMER COMPONENTE</span>
+      <a routerLink="/reto" class="challenge-cta">
+        <span>⚔️ Ir al Reto: Marcador Dragones vs Robots →</span>
+      </a>
     </div>
   </section>
+
+  <!-- MODAL DE CÓDIGO -->
+  <app-code-modal
+    [(isOpen)]="showCodeModal"
+    title="Misión 01: Componentes, [(ngModel)] y Navegación"
+    [files]="codeFiles"
+  />
 
   <p class="page-note">Una pequeña misión para dar un gran primer paso.</p>
 </main>

@@ -1,0 +1,47 @@
+<main class="challenge-page">
+  <div class="challenge-container">
+    <header class="challenge-header">
+      <a routerLink="/" class="back-link">← Volver a la Misión 02</a>
+      <span class="eyebrow">ENTREGABLE 02</span>
+      <h1>Arena de Escuadrones: <span>Dragones vs Robots</span></h1>
+      <p class="intro">
+        Construye el cuadrilátero de batalla interactivo aplicando los fundamentos reactivos de la Misión 02.
+      </p>
+    </header>
+
+    <!-- GUÍA DE REQUISITOS DEL RETO -->
+    <section class="briefing-box">
+      <h3>🎯 Requisitos de Implementación:</h3>
+      <ol class="requirements-list">
+        <li>
+          <strong>Signals de Estado:</strong> Convierte los datos iniciales en un <code>signal&lt;Fighter[]&gt;</code>.
+          Crea señales computadas (<code>computed</code>) que calculen la salud total de los Dragones y la salud total de los Robots.
+        </li>
+        <li>
+          <strong>Control Flow Moderno:</strong> Itera a los combatientes con <code>&#64;for (f of fighters(); track f.id)</code>.
+          Incluye obligatoriamente el bloque <code>&#64;empty</code> para mostrar un mensaje si todo el escuadrón cae derrotado.
+        </li>
+        <li>
+          <strong>Componente Hijo:</strong> Crea un componente <code>FighterCardComponent</code> que reciba al luchador vía <code>&#64;Input()</code>
+          y emita eventos al padre vía <code>&#64;Output()</code> para ejecutar un ataque o curación.
+        </li>
+        <li>
+          <strong>Pipes:</strong> Implementa un pipe personalizado para formatear el bando o rango del combatiente,
+          y utiliza un pipe nativo (como <code>percent</code> para el porcentaje de salud restante).
+        </li>
+      </ol>
+    </section>
+
+    <!-- ZONA DE TRABAJO PARA EL ALUMNADO -->
+    <section class="work-area" aria-label="Espacio para implementar la solución">
+      <div class="workspace-placeholder">
+        <span class="workspace-icon">⚔️</span>
+        <h3>Tu arena interactiva se construye aquí</h3>
+        <p>
+          Los modelos TypeScript ya están importados en <code>challenge.component.ts</code>.
+          ¡Comienza implementando el estado reactivo y los componentes!
+        </p>
+      </div>
+    </section>
+  </div>
+</main>

@@ -1,3 +1,5 @@
 # IDE configuration
 .idea/
 *.iml
+soluciones/
+node_modules/

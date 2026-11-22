@@ -1,0 +1,84 @@
+<section class="detail-container">
+  <header class="detail-header">
+    <a routerLink="/" class="back-link">← Volver al Centro de Mando</a>
+  </header>
+
+  @if (mission) {
+    <article class="detail-card">
+      <div class="card-top">
+        <div class="badge-group">
+          <span class="mission-id">{{ mission.id }}</span>
+          <app-priority-badge [priority]="mission.priority" />
+          <span class="status-pill status-{{ mission.status }}">{{ mission.status }}</span>
+        </div>
+        <span class="time-pill">{{ mission.dueDate | timeRemaining }}</span>
+      </div>
+
+      <h1 class="mission-heading">{{ mission.title }}</h1>
+      <p class="mission-full-desc">{{ mission.description }}</p>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <span class="meta-title">OFICIAL ASIGNADO</span>
+          <span class="meta-value">🧑‍🚀 {{ mission.assignedHero }}</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-title">RECOMPENSA FINANCIERA</span>
+          <span class="meta-value text-accent">{{ mission.rewardCredits | currency:'EUR':'symbol':'1.0-0' }}</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-title">FECHA LÍMITE</span>
+          <span class="meta-value">{{ mission.dueDate | date:'fullDate' }}</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-title">FECHA REGISTRO</span>
+          <span class="meta-value">{{ mission.createdAt | date:'short' }}</span>
+        </div>
+      </div>
+
+      <!-- GESTIÓN RÁPIDA DE ESTADO -->
+      <div class="state-management">
+        <h3>Cambiar Estado de la Misión</h3>
+        <div class="state-buttons">
+          <button
+            type="button"
+            class="btn-state"
+            [class.active]="mission.status === 'pendiente'"
+            (click)="setStatus('pendiente')"
+          >
+            ⏳ Marcar Pendiente
+          </button>
+          <button
+            type="button"
+            class="btn-state"
+            [class.active]="mission.status === 'en_progreso'"
+            (click)="setStatus('en_progreso')"
+          >
+            ⚡ Desplegar en Curso
+          </button>
+          <button
+            type="button"
+            class="btn-state"
+            [class.active]="mission.status === 'completada'"
+            (click)="setStatus('completada')"
+          >
+            ✓ Misión Completada
+          </button>
+        </div>
+      </div>
+
+      <footer class="detail-actions">
+        <button type="button" class="btn-danger" (click)="deleteAndReturn()">
+          Dar de Baja Misión ✕
+        </button>
+      </footer>
+    </article>
+  } @else {
+    <div class="not-found-card">
+      <div class="not-found-icon">📡</div>
+      <h2>Misión no encontrada</h2>
+      <p>El código de misión solicitado no existe en el registro en memoria del Centro de Mando.</p>
+      <a routerLink="/" class="btn-primary">Regresar al Panel Principal</a>
+    </div>
+  }
+</section>

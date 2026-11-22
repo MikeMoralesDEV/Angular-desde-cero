@@ -1,0 +1,122 @@
+<section class="form-container">
+  <header class="form-header">
+    <div class="header-topline">
+      <a routerLink="/" class="back-link">← Volver al Centro de Mando</a>
+      <!-- BOTÓN VER CÓDIGO -->
+      <button type="button" class="btn-code" (click)="showCodeModal.set(true)" title="Ver código fuente de este bloque">
+        <span class="code-icon">‹/›</span> Ver código
+      </button>
+    </div>
+
+    <p class="section-tag">FORMULARIOS REACTIVOS</p>
+    <h1>Registrar Nueva <span>Misión</span></h1>
+    <p class="section-desc">
+      Validación síncrona en cliente con <code>ReactiveFormsModule</code> y <code>Validators</code>.
+    </p>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="mission-form" novalidate>
+    <!-- TÍTULO -->
+    <div class="form-group" [class.has-error]="titleCtrl?.invalid && titleCtrl?.touched">
+      <label for="title">Título de la Misión *</label>
+      <input
+        id="title"
+        type="text"
+        formControlName="title"
+        placeholder="Ej. Reconocimiento de Anillos de Saturno"
+      />
+      @if (titleCtrl?.invalid && titleCtrl?.touched) {
+        <small class="error-msg">
+          @if (titleCtrl?.errors?.['required']) { El título es obligatorio. }
+          @if (titleCtrl?.errors?.['minlength']) { Mínimo 5 caracteres. }
+        </small>
+      }
+    </div>
+
+    <!-- DESCRIPCIÓN -->
+    <div class="form-group" [class.has-error]="descCtrl?.invalid && descCtrl?.touched">
+      <label for="desc">Objetivo / Descripción detallada *</label>
+      <textarea
+        id="desc"
+        rows="3"
+        formControlName="description"
+        placeholder="Describe el propósito científico o táctico de la operación..."
+      ></textarea>
+      @if (descCtrl?.invalid && descCtrl?.touched) {
+        <small class="error-msg">
+          @if (descCtrl?.errors?.['required']) { La descripción es requerida. }
+          @if (descCtrl?.errors?.['minlength']) { Detalla al menos 10 caracteres. }
+        </small>
+      }
+    </div>
+
+    <!-- FILA: PRIORIDAD Y HÉROE -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="priority">Nivel de Prioridad *</label>
+        <select id="priority" formControlName="priority">
+          <option value="baja">Baja</option>
+          <option value="media">Media</option>
+          <option value="alta">Alta</option>
+          <option value="critica">Crítica</option>
+        </select>
+      </div>
+
+      <div class="form-group" [class.has-error]="heroCtrl?.invalid && heroCtrl?.touched">
+        <label for="hero">Héroe o Escuadrón Asignado *</label>
+        <input
+          id="hero"
+          type="text"
+          formControlName="assignedHero"
+          placeholder="Ej. Capitán Vórtice"
+        />
+        @if (heroCtrl?.invalid && heroCtrl?.touched) {
+          <small class="error-msg">Nombre del héroe requerido (mínimo 3 caracteres).</small>
+        }
+      </div>
+    </div>
+
+    <!-- FILA: RECOMPENSA Y FECHA LÍMITE -->
+    <div class="form-row">
+      <div class="form-group" [class.has-error]="rewardCtrl?.invalid && rewardCtrl?.touched">
+        <label for="reward">Recompensa en Créditos (50 - 10.000 €) *</label>
+        <input
+          id="reward"
+          type="number"
+          step="50"
+          formControlName="rewardCredits"
+        />
+        @if (rewardCtrl?.invalid && rewardCtrl?.touched) {
+          <small class="error-msg">La recompensa debe estar entre 50 y 10.000 créditos.</small>
+        }
+      </div>
+
+      <div class="form-group" [class.has-error]="dueDateCtrl?.invalid && dueDateCtrl?.touched">
+        <label for="dueDate">Fecha Límite *</label>
+        <input
+          id="dueDate"
+          type="date"
+          formControlName="dueDate"
+        />
+        @if (dueDateCtrl?.invalid && dueDateCtrl?.touched) {
+          <small class="error-msg">Selecciona una fecha límite.</small>
+        }
+      </div>
+    </div>
+
+    <!-- BOTONES DE ACCIÓN -->
+    <div class="form-actions">
+      <a routerLink="/" class="btn-cancel">Cancelar</a>
+      <button type="submit" class="btn-submit" [disabled]="form.invalid">
+        Desplegar Misión ✦
+      </button>
+    </div>
+  </form>
+
+  <!-- MODAL DE CÓDIGO -->
+  <app-code-modal
+    [(isOpen)]="showCodeModal"
+    title="Formularios Reactivos: FormGroup y Validadores Síncronos"
+    [files]="codeFiles"
+  />
+</section>

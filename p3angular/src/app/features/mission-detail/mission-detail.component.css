@@ -1,0 +1,247 @@
+:host {
+  display: block;
+}
+
+.detail-container {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.back-link {
+  display: inline-flex;
+  color: #a88aff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.detail-card {
+  padding: 34px 38px;
+  border: 1px solid rgb(255 255 255 / 11%);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgb(30 27 50 / 92%), rgb(21 20 35 / 96%));
+  box-shadow: 0 16px 40px rgb(0 0 0 / 28%);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.badge-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mission-id {
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 800;
+  color: #aa82ff;
+  background: rgb(168 138 255 / 15%);
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.status-pill {
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.status-pendiente {
+  background: rgb(255 180 50 / 16%);
+  color: #ffd074;
+}
+
+.status-en_progreso {
+  background: rgb(130 180 255 / 16%);
+  color: #aed1ff;
+}
+
+.status-completada {
+  background: rgb(98 228 187 / 16%);
+  color: #8ce8dd;
+}
+
+.time-pill {
+  font-size: 12px;
+  color: #ffd644;
+  font-weight: 700;
+}
+
+.mission-heading {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 780;
+  color: #fff;
+  letter-spacing: -0.04em;
+}
+
+.mission-full-desc {
+  margin: 0;
+  color: #c0bbd1;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.meta-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgb(12 11 22 / 50%);
+  border: 1px solid rgb(255 255 255 / 7%);
+}
+
+.meta-title {
+  font-size: 10px;
+  font-weight: 750;
+  color: #8c869e;
+  letter-spacing: 0.08em;
+}
+
+.meta-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ded9ed;
+}
+
+.text-accent {
+  color: #62e4bb;
+  font-size: 18px;
+}
+
+/* GESTIÓN DE ESTADO */
+.state-management {
+  padding-top: 14px;
+  border-top: 1px solid rgb(255 255 255 / 8%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.state-management h3 {
+  margin: 0;
+  font-size: 14px;
+  color: #ded9ed;
+}
+
+.state-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-state {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  background: rgb(255 255 255 / 6%);
+  color: #ded9ed;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.btn-state:hover {
+  background: rgb(255 255 255 / 12%);
+}
+
+.btn-state.active {
+  border-color: #a88aff;
+  background: rgb(168 138 255 / 20%);
+  color: #fff;
+  box-shadow: 0 0 12px rgb(168 138 255 / 25%);
+}
+
+.detail-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 14px;
+  border-top: 1px solid rgb(255 255 255 / 8%);
+}
+
+.btn-danger {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid rgb(255 70 70 / 30%);
+  border-radius: 10px;
+  background: rgb(255 50 50 / 12%);
+  color: #ff9d9d;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.btn-danger:hover {
+  background: rgb(255 50 50 / 25%);
+  color: #fff;
+}
+
+/* NOT FOUND CARD */
+.not-found-card {
+  text-align: center;
+  padding: 50px 24px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 20px;
+  background: rgb(20 18 32 / 80%);
+}
+
+.not-found-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.not-found-card h2 {
+  margin: 0 0 8px;
+  color: #fff;
+}
+
+.not-found-card p {
+  color: #a49fb2;
+  margin: 0 auto 20px;
+  max-width: 440px;
+  font-size: 14px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 22px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #a787ff, #805df5);
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 750;
+}

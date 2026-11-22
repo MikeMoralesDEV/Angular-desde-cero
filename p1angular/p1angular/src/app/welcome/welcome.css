@@ -42,6 +42,56 @@
   border-bottom: 1px solid rgb(255 255 255 / 8%);
 }
 
+.topline-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgb(168 138 255 / 30%);
+  border-radius: 9px;
+  background: rgb(168 138 255 / 12%);
+  color: #c9baff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.btn-code:hover {
+  background: rgb(168 138 255 / 24%);
+  border-color: #a88aff;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.code-icon {
+  font-family: monospace;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.challenge-cta {
+  color: #ffd644;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 750;
+  transition: color 140ms ease;
+}
+
+.challenge-cta:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;

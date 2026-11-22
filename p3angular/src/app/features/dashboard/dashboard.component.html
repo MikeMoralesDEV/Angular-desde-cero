@@ -1,0 +1,157 @@
+<section class="dashboard-container">
+  <!-- SECCIÓN DE MÉTRICAS CON CONTENT PROJECTION (<ng-content>) -->
+  <header class="dashboard-header">
+    <div class="header-titles">
+      <p class="section-tag">CENTRO DE OPERACIONES ESPACIALES</p>
+      <h1>Panel de Control de <span>Misiones</span></h1>
+      <p class="section-desc">
+        Estado global reactivo gestionado en memoria mediante <code>MissionService</code> y <code>Signals</code>.
+      </p>
+    </div>
+
+    <div class="header-actions">
+      <!-- BOTÓN VER CÓDIGO -->
+      <button type="button" class="btn-code" (click)="showCodeModal.set(true)" title="Ver código fuente de este bloque">
+        <span class="code-icon">‹/›</span> Ver código
+      </button>
+
+      <a routerLink="/nueva-mision" class="btn-primary">
+        <span>+ Nueva Misión</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- GRID DE TARJETAS DE MÉTRICAS USANDO CONTENT PROJECTION -->
+  <div class="stats-grid">
+    <app-stat-card title="Misiones Totales" subtitle="En base de datos local">
+      <span card-icon>🚀</span>
+      <span>{{ missionService.totalMissions() }}</span>
+    </app-stat-card>
+
+    <app-stat-card title="Tasa de Éxito" subtitle="Misiones completadas">
+      <span card-icon>🎯</span>
+      <span class="text-success">{{ missionService.completionRate() }}%</span>
+    </app-stat-card>
+
+    <app-stat-card title="En Progreso" subtitle="Desplegadas en órbita">
+      <span card-icon>⚡</span>
+      <span class="text-warning">{{ missionService.inProgressMissions() }}</span>
+    </app-stat-card>
+
+    <app-stat-card title="Recompensas" subtitle="Créditos por reclamar">
+      <span card-icon>💎</span>
+      <span class="text-info">{{ missionService.totalRewardAvailable() | currency:'EUR':'symbol':'1.0-0' }}</span>
+    </app-stat-card>
+  </div>
+
+  <!-- BARRA DE FILTROS REACTIVOS -->
+  <div class="toolbar">
+    <div class="search-box">
+      <input
+        type="search"
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onSearchChange()"
+        placeholder="Buscar por título, héroe o código..."
+        aria-label="Buscar misiones"
+      />
+    </div>
+
+    <div class="filter-controls">
+      <select [(ngModel)]="selectedPriority" (ngModelChange)="onPriorityChange()" aria-label="Filtrar por prioridad">
+        <option value="todas">Todas las Prioridades</option>
+        <option value="critica">Crítica</option>
+        <option value="alta">Alta</option>
+        <option value="media">Media</option>
+        <option value="baja">Baja</option>
+      </select>
+
+      <select [(ngModel)]="selectedStatus" (ngModelChange)="onStatusChange()" aria-label="Filtrar por estado">
+        <option value="todos">Todos los Estados</option>
+        <option value="pendiente">Pendientes</option>
+        <option value="en_progreso">En Progreso</option>
+        <option value="completada">Completadas</option>
+      </select>
+
+      <button type="button" class="btn-icon" (click)="resetFilters()" title="Restablecer filtros">
+        ↺ Limpiar
+      </button>
+    </div>
+  </div>
+
+  <!-- LISTA DE MISIONES CON @for Y @empty -->
+  <div class="missions-list">
+    @for (mission of missionService.filteredMissions(); track mission.id) {
+      <article class="mission-item" [class.is-completed]="mission.status === 'completada'">
+        <div class="item-main">
+          <div class="item-header">
+            <span class="mission-code">{{ mission.id }}</span>
+            <app-priority-badge [priority]="mission.priority" />
+            <span class="due-badge">{{ mission.dueDate | timeRemaining }}</span>
+          </div>
+
+          <h3 class="mission-title">
+            <a [routerLink]="['/mision', mission.id]">{{ mission.title }}</a>
+          </h3>
+
+          <p class="mission-desc">{{ mission.description }}</p>
+
+          <div class="item-meta">
+            <span class="meta-item">🧑‍🚀 <strong>Héroe:</strong> {{ mission.assignedHero }}</span>
+            <span class="meta-item">💎 <strong>Recompensa:</strong> {{ mission.rewardCredits | currency:'EUR':'symbol':'1.0-0' }}</span>
+            <span class="meta-item">📅 <strong>Límite:</strong> {{ mission.dueDate | date:'mediumDate' }}</span>
+          </div>
+        </div>
+
+        <div class="item-actions">
+          <button
+            type="button"
+            class="status-btn"
+            [class.status-pending]="mission.status === 'pendiente'"
+            [class.status-progress]="mission.status === 'en_progreso'"
+            [class.status-done]="mission.status === 'completada'"
+            (click)="advanceStatus(mission.id, mission.status)"
+            title="Pulsar para avanzar al siguiente estado"
+          >
+            @switch (mission.status) {
+              @case ('pendiente') { ⏳ Pendiente }
+              @case ('en_progreso') { ⚡ En curso }
+              @case ('completada') { ✓ Completada }
+            }
+          </button>
+
+          <a [routerLink]="['/mision', mission.id]" class="btn-inspect" title="Ver detalles y auditoría">
+            Inspeccionar →
+          </a>
+
+          <button
+            type="button"
+            class="btn-delete"
+            (click)="deleteMission(mission.id)"
+            title="Eliminar misión del registro"
+          >
+            ✕
+          </button>
+        </div>
+      </article>
+    } @empty {
+      <div class="empty-state">
+        <div class="empty-icon">🛸</div>
+        <h3>No hay misiones que coincidan</h3>
+        <p>
+          No se encontraron misiones con los filtros aplicados o el registro está vacío.
+        </p>
+        <div class="empty-buttons">
+          <button type="button" class="btn-primary" (click)="resetFilters()">Restablecer Filtros</button>
+          <button type="button" class="btn-secondary" (click)="restoreSeed()">Restaurar Misiones Semilla</button>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- MODAL DE CÓDIGO -->
+  <app-code-modal
+    [(isOpen)]="showCodeModal"
+    title="Centro de Mando: Store con Signals e Inyección de Dependencias"
+    [files]="codeFiles"
+  />
+</section>

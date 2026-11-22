@@ -1,0 +1,139 @@
+:host {
+  display: block;
+}
+
+.challenge-page {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.challenge-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 34px 38px;
+  border: 1px solid rgb(255 255 255 / 11%);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgb(30 27 50 / 92%), rgb(21 20 35 / 96%));
+  box-shadow: 0 16px 40px rgb(0 0 0 / 28%);
+}
+
+.back-link {
+  color: #a88aff;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+  display: inline-flex;
+  margin-bottom: 12px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #a993ff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+h1 {
+  margin: 6px 0 8px;
+  font-size: clamp(26px, 3.5vw, 36px);
+  font-weight: 760;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+
+h1 span {
+  color: #a88aff;
+}
+
+.intro {
+  margin: 0;
+  color: #b4b0c3;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.briefing-box {
+  padding: 22px 26px;
+  border: 1px solid rgb(168 138 255 / 25%);
+  border-radius: 18px;
+  background: rgb(168 138 255 / 10%);
+}
+
+.briefing-box h3 {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 750;
+  color: #c9baff;
+}
+
+.requirements-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #ded9ed;
+}
+
+.requirements-list strong {
+  color: #62e4bb;
+}
+
+.requirements-list code {
+  color: #ffd644;
+  background: rgb(255 255 255 / 8%);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.work-area {
+  padding: 40px 24px;
+  border: 2px dashed rgb(255 255 255 / 16%);
+  border-radius: 20px;
+  background: rgb(12 11 22 / 50%);
+  display: grid;
+  place-items: center;
+}
+
+.workspace-placeholder {
+  text-align: center;
+  max-width: 440px;
+}
+
+.workspace-icon {
+  font-size: 44px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.workspace-placeholder h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: #fff;
+}
+
+.workspace-placeholder p {
+  margin: 0;
+  color: #8c869e;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.workspace-placeholder code {
+  color: #aa82ff;
+}
+
+@media (max-width: 768px) {
+  .challenge-container {
+    padding: 22px 18px;
+  }
+}

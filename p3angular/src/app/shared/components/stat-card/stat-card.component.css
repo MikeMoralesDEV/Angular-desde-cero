@@ -1,0 +1,59 @@
+:host {
+  display: block;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgb(28 25 45 / 85%), rgb(18 17 28 / 95%));
+  box-shadow: 0 10px 25px rgb(0 0 0 / 25%);
+  transition: transform 160ms ease, border-color 160ms ease;
+  min-height: 110px;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  border-color: rgb(168 138 255 / 35%);
+}
+
+.stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.stat-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-title {
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #a49fb2;
+}
+
+.stat-subtitle {
+  font-size: 11px;
+  color: #716c80;
+}
+
+.stat-icon-wrapper {
+  font-size: 20px;
+}
+
+.stat-content {
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.03em;
+}

@@ -1,0 +1,55 @@
+<section class="challenge-page">
+  <div class="challenge-container">
+    <header class="challenge-header">
+      <a routerLink="/" class="back-link">← Volver al Centro de Mando</a>
+      <span class="eyebrow">ENTREGABLE 03</span>
+      <h1>Gremio de Cazarrecompensas: <span>Dragones vs Robots</span></h1>
+      <p class="intro">
+        Construye el sistema de gestión del gremio implementando una arquitectura frontend desacoplada con 
+        <strong>Servicios Store con Signals</strong> y <strong>Formularios Reactivos</strong>.
+      </p>
+    </header>
+
+    <!-- GUÍA DE REQUISITOS DEL RETO -->
+    <section class="briefing-box">
+      <h3>🎯 Requisitos de Implementación:</h3>
+      <ol class="requirements-list">
+        <li>
+          <strong>Store Reactivo en Servicio (<code>GuildService</code>):</strong>
+          Crea un servicio singleton inyectable con <code>providedIn: 'root'</code>.
+          Debe almacenar la colección de héroes en un <code>signal&lt;GuildHero[]&gt;</code> privado y exponer métodos
+          CRUD inmutables (<code>addHero</code>, <code>updateHero</code>, <code>deleteHero</code>).
+          Usa <code>computed()</code> para derivar el poder promedio y la cantidad de héroes por facción.
+        </li>
+        <li>
+          <strong>Formulario Reactivo (<code>ReactiveFormsModule</code>):</strong>
+          Crea un componente con un <code>FormGroup</code> para dar de alta nuevos héroes con validadores:
+          nombre (mínimo 4 caracteres), puntuación de poder (1 a 100), facción (obligatoria) y email táctico válido.
+          Muestra mensajes de error en tiempo real solo cuando el control sea <code>touched && invalid</code>.
+        </li>
+        <li>
+          <strong>Proyección de Contenido (<code>&lt;ng-content&gt;</code>):</strong>
+          Reutiliza un componente contenedor tipo tarjeta que use proyección de contenido multi-slot para renderizar
+          el emblema de facción y los datos del héroe.
+        </li>
+        <li>
+          <strong>Enrutamiento:</strong>
+          Configura rutas hijas o adicionales para listar los héroes (<code>/reto</code>) y consultar el expediente
+          detallado de un héroe mediante parámetro de URL (<code>/reto/expediente/:id</code>).
+        </li>
+      </ol>
+    </section>
+
+    <!-- ZONA DE TRABAJO -->
+    <section class="work-area" aria-label="Espacio para implementar el entregable 03">
+      <div class="workspace-placeholder">
+        <span class="workspace-icon">🛡️</span>
+        <h3>Tu sistema de gremio se construye aquí</h3>
+        <p>
+          Los modelos <code>GuildHero</code> y <code>CreateHeroDto</code> están definidos en
+          <code>core/models/guild-hero.model.ts</code>.
+        </p>
+      </div>
+    </section>
+  </div>
+</section>

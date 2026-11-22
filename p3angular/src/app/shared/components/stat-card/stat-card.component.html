@@ -1,0 +1,19 @@
+<div class="stat-card">
+  <div class="stat-header">
+    <div class="stat-titles">
+      <span class="stat-title">{{ title() }}</span>
+      @if (subtitle()) {
+        <span class="stat-subtitle">{{ subtitle() }}</span>
+      }
+    </div>
+    <div class="stat-icon-wrapper">
+      <!-- Slot proyectado para icono personalizado -->
+      <ng-content select="[card-icon]" />
+    </div>
+  </div>
+
+  <div class="stat-content">
+    <!-- Slot proyectado para el valor principal y métricas secundarias -->
+    <ng-content />
+  </div>
+</div>

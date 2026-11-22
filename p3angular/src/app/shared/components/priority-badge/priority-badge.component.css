@@ -1,0 +1,39 @@
+:host {
+  display: inline-block;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  border: 1px solid transparent;
+}
+
+.badge-critica {
+  background: rgb(255 70 85 / 16%);
+  color: #ff7582;
+  border-color: rgb(255 70 85 / 35%);
+}
+
+.badge-alta {
+  background: rgb(255 160 50 / 16%);
+  color: #ffb15c;
+  border-color: rgb(255 160 50 / 35%);
+}
+
+.badge-media {
+  background: rgb(168 138 255 / 16%);
+  color: #c9baff;
+  border-color: rgb(168 138 255 / 35%);
+}
+
+.badge-baja {
+  background: rgb(98 228 187 / 16%);
+  color: #8ce8dd;
+  border-color: rgb(98 228 187 / 35%);
+}

@@ -1,0 +1,14 @@
+@switch (priority()) {
+  @case ('critica') {
+    <span class="badge badge-critica">⚡ CRÍTICA</span>
+  }
+  @case ('alta') {
+    <span class="badge badge-alta">🔥 ALTA</span>
+  }
+  @case ('media') {
+    <span class="badge badge-media">⚖️ MEDIA</span>
+  }
+  @default {
+    <span class="badge badge-baja">🌱 BAJA</span>
+  }
+}
