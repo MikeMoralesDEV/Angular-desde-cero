@@ -23,23 +23,26 @@ El modelo de datos `Fighter` ya está creado y disponible en `src/app/models/fig
      - Puntos de vida totales acumulados por los **Dragones 🐉**.
      - Puntos de vida totales acumulados por los **Robots 🤖**.
      - Mensaje de dominancia: indica qué bando lidera la batalla según la salud restante o **«¡Empate épico!»** si están igualados.
+   - Si no queda ningún combatiente en la arena, oculta los totales y el mensaje de dominancia.
 
 2. **Renderizado de la Arena con Control Flow**:
    - Itera los combatientes usando `@for (fighter of fighters(); track fighter.id)`.
-   - Incluye el bloque obligatorio **`@empty`**: si se retiran o caen todos los combatientes, debe mostrarse la pancarta:  
+   - Incluye el bloque obligatorio **`@empty`**: si se retiran todos los combatientes (la lista queda vacía), debe mostrarse la pancarta:  
      > *«¡La arena está desierta! Todos los combatientes han abandonado el cuadrilátero.»*  
      junto a un botón para reiniciar la batalla.
+   - Si todos siguen en la arena pero están **derrotados**, `@empty` no se activa, porque la lista no está vacía. En ese caso muestra con `@if` otra pancarta (por ejemplo *«¡Todos los combatientes han caído en combate! 💀»*), también con el botón de reinicio.
 
 3. **Componente hijo (`FighterCardComponent`)**:
    - Recibe la información del luchador con `@Input({ required: true }) fighter!: Fighter`.
    - Emite eventos al padre con `@Output()`:
-     - `attack`: reduce los puntos de vida del combatiente (-15 HP). Si la salud llega a 0, su estado cambia a `derrotado`.
-     - `heal`: recupera puntos de vida (+10 HP, sin superar la salud máxima).
+     - `attack`: reduce los puntos de vida del combatiente (-15 HP, sin bajar de 0). Su estado pasa a `herido`; si la salud llega a 0, a `derrotado`.
+     - `heal`: recupera puntos de vida (+10 HP, sin superar la salud máxima). Si llega a la salud máxima, su estado vuelve a `listo`; si no, queda `herido`. Un combatiente derrotado también se puede curar: vuelve al combate como `herido`.
      - `dismiss`: retira al combatiente de la arena eliminándolo del array.
    - Aplica estilos visuales diferenciados si el combatiente está derrotado.
 
 4. **Pipe personalizado**:
    - Crea un pipe (por ejemplo `factionBadge` o `powerLevel`) que transforme el bando a mayúsculas o añada un emblema visual (ej. `🐉 DRAGÓN ALFA` / `🤖 ROBOT TITÁN`).
+   - Usa además un pipe nativo, por ejemplo `percent`, para mostrar el porcentaje de salud restante (`health / maxHealth`).
 
 5. **Reinicio de la partida**:
    - Un botón de reinicio general que devuelva a todos los luchadores a su salud y estado inicial.
