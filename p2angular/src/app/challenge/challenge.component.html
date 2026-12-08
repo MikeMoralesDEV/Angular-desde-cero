@@ -14,22 +14,28 @@
       <h3>🎯 Requisitos de Implementación:</h3>
       <ol class="requirements-list">
         <li>
-          <strong>Signals de Estado:</strong> Convierte los datos iniciales en un <code>signal&lt;Fighter[]&gt;</code>.
-          Crea señales computadas (<code>computed</code>) que calculen la salud total de los Dragones y la salud total de los Robots.
+          <strong>Signals de Estado:</strong> guarda los combatientes en un <code>signal&lt;Fighter[]&gt;</code>
+          y calcula con <code>computed</code> la salud de cada bando y qué bando domina.
         </li>
         <li>
-          <strong>Control Flow Moderno:</strong> Itera a los combatientes con <code>&#64;for (f of fighters(); track f.id)</code>.
-          Incluye obligatoriamente el bloque <code>&#64;empty</code> para mostrar un mensaje si todo el escuadrón cae derrotado.
+          <strong>Control Flow Moderno:</strong> pinta la arena con <code>&#64;for</code> e incluye un bloque
+          <code>&#64;empty</code> para cuando no quede nadie.
         </li>
         <li>
-          <strong>Componente Hijo:</strong> Crea un componente <code>FighterCardComponent</code> que reciba al luchador vía <code>&#64;Input()</code>
-          y emita eventos al padre vía <code>&#64;Output()</code> para ejecutar un ataque o curación.
+          <strong>Componente Hijo:</strong> crea <code>FighterCardComponent</code>, que recibe al combatiente con
+          <code>&#64;Input()</code> y avisa al padre con <code>&#64;Output()</code> para atacar, curar y retirar.
         </li>
         <li>
-          <strong>Pipes:</strong> Implementa un pipe personalizado para formatear el bando o rango del combatiente,
-          y utiliza un pipe nativo (como <code>percent</code> para el porcentaje de salud restante).
+          <strong>Pipes:</strong> crea un pipe propio para el bando y usa un pipe nativo (como <code>percent</code>)
+          para la salud restante.
+        </li>
+        <li>
+          <strong>Reinicio:</strong> añade un botón que devuelva la batalla a su estado inicial.
         </li>
       </ol>
+      <p class="requirements-note">
+        📄 Los requisitos completos, con todos los detalles, están en <code>enunciados.md</code>.
+      </p>
     </section>
 
     <!-- ZONA DE TRABAJO PARA EL ALUMNADO -->
