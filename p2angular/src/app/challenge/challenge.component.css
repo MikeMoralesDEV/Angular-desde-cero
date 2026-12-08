@@ -48,6 +48,7 @@
 }
 
 .eyebrow {
+  display: block;
   margin: 0;
   color: #a993ff;
   font-size: 11px;
