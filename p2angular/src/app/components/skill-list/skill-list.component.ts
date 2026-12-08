@@ -40,8 +40,12 @@ export class SkillListComponent {
       name: 'skill-list.component.ts',
       language: 'typescript',
       code: `export class SkillListComponent {
-  // Signal con array de habilidades tipadas
-  readonly skills = signal<Skill[]>([...]);
+  // Array inicial de habilidades tipadas
+  readonly initialSkills: Skill[] = [ ... ];
+
+  // Signal para dinamizar la lista de habilidades
+  readonly skills = signal<Skill[]>(this.initialSkills);
+
   readonly filterUnlockedOnly = signal<boolean>(false);
 
   // Computed que recalcula la lista si cambian skills o el filtro
@@ -59,6 +63,11 @@ export class SkillListComponent {
 
   onDeleteSkill(id: number): void {
     this.skills.update(curr => curr.filter(s => s.id !== id));
+  }
+    
+  // Método para restaurar las habilidades
+  restoreDefaults(): void {
+    this.skills.set(this.initialSkills);
   }
 }`,
     },
@@ -105,8 +114,8 @@ export class ChildCardComponent {
     },
   ];
 
-  /** Colección reactiva de habilidades */
-  readonly skills = signal<Skill[]>([
+  /** Datos iniciales del catálogo (también se usan para restaurar) */
+  readonly initialSkills: Skill[] = [
     {
       id: 1,
       name: 'Writable Signals',
@@ -139,7 +148,10 @@ export class ChildCardComponent {
       unlocked: false,
       registeredAt: new Date(2026, 10, 22, 16, 45),
     },
-  ]);
+  ];
+
+  /** Colección reactiva de habilidades */
+  readonly skills = signal<Skill[]>(this.initialSkills);
 
   /** Signal para controlar el filtro de desbloqueados */
   readonly filterUnlockedOnly = signal<boolean>(false);
@@ -204,31 +216,6 @@ export class ChildCardComponent {
   }
 
   restoreDefaults(): void {
-    this.skills.set([
-      {
-        id: 1,
-        name: 'Writable Signals',
-        category: 'reactivity',
-        level: 'iniciante',
-        unlocked: true,
-        registeredAt: new Date(),
-      },
-      {
-        id: 2,
-        name: 'Computed & Effects',
-        category: 'reactivity',
-        level: 'intermedio',
-        unlocked: true,
-        registeredAt: new Date(),
-      },
-      {
-        id: 3,
-        name: 'Control Flow: @for & @empty',
-        category: 'template',
-        level: 'intermedio',
-        unlocked: false,
-        registeredAt: new Date(),
-      },
-    ]);
+    this.skills.set(this.initialSkills);
   }
 }
